@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michle Smith - Web Developer Portfolio</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Custom font import for a clean, modern look (like Poppins/Inter) */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa; /* Light background matching the design */
+        }
+        /* Custom color setup to match the primary blue #3A8DFF */
+        .primary-blue { background-color: #3A8DFF; }
+        .text-primary-blue { color: #3A8DFF; }
+        .border-primary-blue { border-color: #3A8DFF; }
+        .hover\:bg-primary-blue-dark:hover { background-color: #2e7ad9; }
+        
+        /* Custom styling for the timeline elements */
+        .timeline-item {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 24px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 8px;
+            height: 8px;
+            background-color: #3A8DFF;
+            border-radius: 50%;
+            border: 2px solid #3A8DFF;
+        }
+        .timeline-vertical-line {
+            position: absolute;
+            left: 3px;
+            top: 15px;
+            bottom: -5px;
+            width: 2px;
+            background-color: #e5e7eb; /* Light gray line */
+            z-index: -1;
+        }
+        .timeline-item:last-child .timeline-vertical-line {
+            display: none; /* Hide line for the last item */
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- 1. Header/Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-white shadow-lg transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo/Brand -->
+            <div class="text-2xl font-extrabold text-gray-900">Bestbit</div>
+            
+            <!-- Navigation Links (Desktop) -->
+            <nav class="hidden lg:flex space-x-10 text-lg">
+                <a href="#" class="text-gray-600 hover:text-primary-blue transition duration-200">Home</a>
+                <a href="#" class="text-gray-600 hover:text-primary-blue transition duration-200">About</a>
+                <a href="#" class="text-gray-600 hover:text-primary-blue transition duration-200">Services</a>
+                <a href="#" class="text-gray-600 hover:text-primary-blue transition duration-200">Projects</a>
+                <a href="#" class="text-gray-600 hover:text-primary-blue transition duration-200">Blog</a>
+            </nav>
+            
+            <!-- CTA Button -->
+            <a href="#contact" class="hidden sm:block px-6 py-2 primary-blue text-white font-semibold rounded-full shadow-lg hover:bg-primary-blue-dark transition duration-300">
+                <i class="fas fa-envelope mr-2"></i> Hire Me
+            </a>
+
+            <!-- Mobile Menu Icon (Placeholder) -->
+            <button class="lg:hidden text-2xl text-gray-700">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section class="pt-40 pb-24 bg-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center justify-between gap-12">
+                <!-- Left Content Column -->
+                <div class="lg:w-1/2 text-center lg:text-left">
+                    <p class="text-xl text-yellow-500 font-medium mb-3">Hello Mate 👋</p>
+                    <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-6 leading-tight">
+                        I'm <span class="text-primary-blue">Michle Smith</span>
+                        <br>a Web Developer
+                    </h1>
+                    <p class="text-gray-500 text-lg mb-10 max-w-lg lg:max-w-none mx-auto lg:mx-0">
+                        Michle is a freelance web designer based in San Francisco. Help businesses build their brands and grow their audiences by providing clean, modern, and effective web solutions.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center lg:justify-start">
+                        <button class="px-8 py-3 primary-blue text-white font-semibold rounded-xl shadow-xl transition duration-300 hover:bg-primary-blue-dark">
+                            <i class="fas fa-arrow-down mr-2"></i> Download CV
+                        </button>
+                        <button class="px-8 py-3 bg-white text-gray-800 border-2 border-gray-200 font-semibold rounded-xl transition duration-300 hover:bg-gray-50">
+                            <i class="fab fa-amazon mr-2"></i> Download CV
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Image/Graphic Column -->
+                <div class="lg:w-1/2 relative flex justify-center mt-10 lg:mt-0">
+                    <!-- Placeholder Image (mimicking the original design) -->
+                    <div class="relative w-full max-w-lg">
+                        <img src="img.jpg" onerror="this.onerror=null;this.src='https://placehold.co/400x500/3A8DFF/ffffff?text=Michle+Smith'" alt="Web Developer Michle Smith" class="rounded-2xl shadow-2xl w-full h-auto object-cover">
+                        
+                        <!-- Floating Icons (using absolute positioning) -->
+                        <div class="absolute top-8 -left-8 bg-white p-3 rounded-xl shadow-xl text-3xl text-primary-blue transform rotate-3"><i class="fab fa-react"></i></div>
+                        <div class="absolute bottom-10 right-0 bg-white p-3 rounded-xl shadow-xl text-3xl text-blue-400 transform -rotate-6"><i class="fab fa-sketch"></i></div>
+                        <div class="absolute top-20 right-10 bg-white p-3 rounded-xl shadow-xl text-3xl text-purple-600 transform rotate-12"><i class="fab fa-js"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Proud Marketing Partners Section (Logos) -->
+        <section class="py-12 bg-gray-50 border-t border-b border-gray-100">
+            <div class="max-w-7xl mx-auto px-6">
+                <p class="text-center text-sm font-semibold text-gray-500 uppercase tracking-widest mb-8">Proud Marketing Partners With</p>
+                <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-75">
+                    <!-- Mock Logos -->
+                    <i class="fab fa-google text-4xl text-gray-500"></i>
+                    <i class="fab fa-amazon text-4xl text-gray-500"></i>
+                    <i class="fab fa-airbnb text-4xl text-gray-500"></i>
+                    <i class="fab fa-spotify text-4xl text-gray-500"></i>
+                    <i class="fab fa-github text-4xl text-gray-500"></i>
+                    <i class="fab fa-nexus text-4xl text-gray-500"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Experience & Skills Section -->
+        <section class="py-24">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center justify-between gap-16">
+                
+                <!-- Left Column (Image and Text) -->
+                <div class="lg:w-1/2 relative flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <img src="img.jpg" onerror="this.onerror=null;this.src='https://placehold.co/400x480/ffe4b5/2c3e50?text=5%2B+Years+Experience'" alt="Surprised man pointing" class="rounded-2xl shadow-2xl w-full h-auto object-cover border-4 border-white">
+                    </div>
+                </div>
+                
+                <!-- Right Column (Text and Progress Bars) -->
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                        More than <span class="text-primary-blue">5+ Years Programming</span> Experienced
+                    </h2>
+                    <p class="text-gray-500 mb-8">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam ac justo vel massa tincidunt aliquet. Sed euismod libero at ante hendrerit, eget tempor nunc.
+                    </p>
+
+                    <!-- Skills Title -->
+                    <h3 class="text-2xl font-semibold text-gray-900 mt-12 mb-6">
+                        Creative and Professional Skills Experience on Few Area
+                    </h3>
+                    
+                    <!-- Progress Bar Component -->
+                    <div class="space-y-6">
+                        <!-- Skill 1 -->
+                        <div class="skill-bar">
+                            <div class="flex justify-between mb-1">
+                                <span class="text-base font-medium text-gray-800">Product Design & Development</span>
+                                <span class="text-sm font-medium text-primary-blue">67%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="primary-blue h-2.5 rounded-full" style="width: 67%"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Skill 2 -->
+                        <div class="skill-bar">
+                            <div class="flex justify-between mb-1">
+                                <span class="text-base font-medium text-gray-800">Web Development</span>
+                                <span class="text-sm font-medium text-primary-blue">95%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="primary-blue h-2.5 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Skill 3 -->
+                        <div class="skill-bar">
+                            <div class="flex justify-between mb-1">
+                                <span class="text-base font-medium text-gray-800">Front-End Development</span>
+                                <span class="text-sm font-medium text-primary-blue">82%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="primary-blue h-2.5 rounded-full" style="width: 82%"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Skill 4 -->
+                        <div class="skill-bar">
+                            <div class="flex justify-between mb-1">
+                                <span class="text-base font-medium text-gray-800">UI/UX Design & Development</span>
+                                <span class="text-sm font-medium text-primary-blue">62%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="primary-blue h-2.5 rounded-full" style="width: 62%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="mt-10 px-8 py-3 primary-blue text-white font-semibold rounded-xl shadow-lg transition duration-300 hover:bg-primary-blue-dark">
+                        <i class="fas fa-briefcase mr-2"></i> Hire Me Now
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Services Section -->
+        <section class="py-24 bg-gray-100">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="text-center text-3xl md:text-4xl font-bold text-gray-900 mb-4">Awesome Services For You</h2>
+                <p class="text-center text-gray-500 mb-12">I offer a range of professional services to help your brand shine.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Service Card 1: Web Design -->
+                    <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-primary-blue hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
+                        <div class="text-primary-blue text-5xl mb-4"><i class="fas fa-paint-brush"></i></div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Web Design</h3>
+                        <p class="text-gray-500 mb-4">
+                            Expert in crafting beautiful, responsive, and user-friendly website interfaces from scratch.
+                        </p>
+                        <a href="#" class="text-primary-blue font-medium hover:underline flex items-center">Explore Service <i class="fas fa-arrow-right ml-2 text-sm"></i></a>
+                    </div>
+                    
+                    <!-- Service Card 2: Web Development -->
+                    <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-primary-blue hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
+                        <div class="text-primary-blue text-5xl mb-4"><i class="fas fa-code"></i></div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Web Development</h3>
+                        <p class="text-gray-500 mb-4">
+                            Building fast, scalable, and robust full-stack web applications using modern frameworks.
+                        </p>
+                        <a href="#" class="text-primary-blue font-medium hover:underline flex items-center">Explore Service <i class="fas fa-arrow-right ml-2 text-sm"></i></a>
+                    </div>
+
+                    <!-- Service Card 3: UI/UX Design -->
+                    <div class="bg-white p-8 rounded-2xl shadow-xl border-t-4 border-primary-blue hover:shadow-2xl transition duration-300 transform hover:-translate-y-1">
+                        <div class="text-primary-blue text-5xl mb-4"><i class="fas fa-vector-square"></i></div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">UI/UX Design</h3>
+                        <p class="text-gray-500 mb-4">
+                            Focusing on user journeys and delightful interactions to ensure maximum conversion and usability.
+                        </p>
+                        <a href="#" class="text-primary-blue font-medium hover:underline flex items-center">Explore Service <i class="fas fa-arrow-right ml-2 text-sm"></i></a>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Stats Section -->
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                    
+                    <!-- Stat 1 -->
+                    <div class="p-4">
+                        <div class="text-5xl font-extrabold text-primary-blue">68</div>
+                        <div class="text-lg font-medium text-gray-500 mt-2">Projects Completed</div>
+                    </div>
+                    
+                    <!-- Stat 2 -->
+                    <div class="p-4">
+                        <div class="text-5xl font-extrabold text-primary-blue">07</div>
+                        <div class="text-lg font-medium text-gray-500 mt-2">Years of Experience</div>
+                    </div>
+                    
+                    <!-- Stat 3 -->
+                    <div class="p-4">
+                        <div class="text-5xl font-extrabold text-primary-blue">25k+</div>
+                        <div class="text-lg font-medium text-gray-500 mt-2">Lines of Code</div>
+                    </div>
+                    
+                    <!-- Stat 4 -->
+                    <div class="p-4">
+                        <div class="text-5xl font-extrabold text-primary-blue">8</div>
+                        <div class="text-lg font-medium text-gray-500 mt-2">Awards Won</div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Education and Experience Timeline Section -->
+        <section class="py-24 bg-white border-t border-gray-100">
+            <div class="max-w-7xl mx-auto px-6">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                    <!-- Left Column: My Education -->
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-10">My Education</h2>
+                        
+                        <div class="space-y-8">
+                            <!-- Education Item 1 -->
+                            <div class="timeline-item">
+                                <div class="timeline-vertical-line"></div>
+                                <h3 class="text-xl font-semibold text-gray-800">M.Sc. in Computer Science</h3>
+                                <p class="text-primary-blue font-medium mt-1">Rajshahi Polytechnic Institute</p>
+                                <p class="text-gray-500 text-sm mt-1">2017 - 2019</p>
+                            </div>
+
+                            <!-- Education Item 2 -->
+                            <div class="timeline-item">
+                                <div class="timeline-vertical-line"></div>
+                                <h3 class="text-xl font-semibold text-gray-800">B.Sc. in Engineering</h3>
+                                <p class="text-primary-blue font-medium mt-1">Varendra University</p>
+                                <p class="text-gray-500 text-sm mt-1">2013 - 2017</p>
+                            </div>
+                            
+                            <!-- Education Item 3 -->
+                            <div class="timeline-item">
+                                <!-- No vertical line needed below the last item -->
+                                <h3 class="text-xl font-semibold text-gray-800">High School Diploma</h3>
+                                <p class="text-primary-blue font-medium mt-1">Zakir Soft School</p>
+                                <p class="text-gray-500 text-sm mt-1">2011 - 2013</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column: My Awesome Experience -->
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-10">My Awesome Experience</h2>
+                        
+                        <div class="space-y-8">
+                            <!-- Experience Item 1 -->
+                            <div class="timeline-item">
+                                <div class="timeline-vertical-line"></div>
+                                <h3 class="text-xl font-semibold text-gray-800">Lead Web Developer</h3>
+                                <p class="text-primary-blue font-medium mt-1">Code Astrology</p>
+                                <p class="text-gray-500 text-sm mt-1">2021 - Present</p>
+                            </div>
+
+                            <!-- Experience Item 2 -->
+                            <div class="timeline-item">
+                                <div class="timeline-vertical-line"></div>
+                                <h3 class="text-xl font-semibold text-gray-800">Senior Front-End Engineer</h3>
+                                <p class="text-primary-blue font-medium mt-1">Programming Agency</p>
+                                <p class="text-gray-500 text-sm mt-1">2019 - 2021</p>
+                            </div>
+                            
+                            <!-- Experience Item 3 -->
+                            <div class="timeline-item">
+                                <!-- No vertical line needed below the last item -->
+                                <h3 class="text-xl font-semibold text-gray-800">Junior Developer Intern</h3>
+                                <p class="text-primary-blue font-medium mt-1">Zakir Soft</p>
+                                <p class="text-gray-500 text-sm mt-1">2018 - 2019</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Contact/Footer Section (Matching the dark style hinted in the original image) -->
+        <section id="contact" class="py-20 bg-gray-900 text-white">
+            <div class="max-w-7xl mx-auto px-6 text-center">
+                <h2 class="text-4xl font-extrabold mb-4">Got a Project? Let's Talk!</h2>
+                <p class="text-gray-400 mb-10 max-w-2xl mx-auto">
+                    Don't hesitate to contact me for any web development or design work. I'm always looking for exciting new opportunities.
+                </p>
+                <a href="mailto:michle@example.com" class="px-10 py-4 bg-primary-blue text-white font-semibold rounded-xl text-lg shadow-2xl transition duration-300 hover:bg-primary-blue-dark">
+                    <i class="fas fa-envelope mr-2"></i> Get in Touch
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="bg-gray-900 py-6 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 text-center text-gray-500 text-sm">
+            &copy; 2025 Michle Smith. All Rights Reserved.
+        </div>
+    </footer>
+</body>
+</html>
